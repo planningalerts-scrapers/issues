@@ -213,6 +213,23 @@ Almost no scraper repo has CI, so these local checks are the only gate before a
 change reaches production. Never describe a change as tested on the basis that
 GitHub Actions is green: in most of these repos there is nothing running.
 
+### Writing specs
+
+Most scrapers have no specs. When you add or change specs, follow [Better
+Specs](https://www.betterspecs.org/). In particular:
+
+- Name the method in `describe`: `.finish` for a class method, `#finish` for an
+  instance method.
+- Start each `context` with "when", "with" or "without".
+- Keep descriptions under 40 characters, in the present tense, without "should".
+- Check one thing per example.
+- Use `subject` and `let` rather than instance variables.
+- Mock only what the specs can't use, such as a council's website (use saved
+  fixtures), and run the scraper's own code for real.
+
+Some older specs don't follow this yet. Leave them alone unless you're changing
+them anyway.
+
 ### Repo conventions
 
 - A scraper that builds on morph.io needs a `platform` file containing exactly
